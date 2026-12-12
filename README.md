@@ -1,18 +1,18 @@
-# 👋🧩 Morphe Patches template
+# NekoPatches
 
-Template repository for Morphe Patches.
+Independent third-party patches for Morphe Manager.
 
 ## ❓ About
 
-Patches for apps I like.
+Planned features: Catppuccin themes (Mocha, Macchiato, Frappé and Latte), optional OLED black, and experimental Android TV navigation and layout improvements. No functional patches have been released yet.
 
 <!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
 
 ### How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
+Click the button below, or manually add this repo url to Morphe Manager: https://github.com/omelas528/NekoPatches
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
+<a href="https://morphe.software/add-source?github=omelas528/NekoPatches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
@@ -147,4 +147,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+NekoPatches is licensed under the [GNU General Public License v3.0](LICENSE)
