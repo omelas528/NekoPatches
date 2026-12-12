@@ -10,17 +10,16 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "io.github.omelas528.nekopatches"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
+        name = "NekoPatches"
+        description = "Catppuccin themes and experimental Android TV enhancements"
+        source = "https://github.com/omelas528/NekoPatches"
+        author = "NekoPatches contributors"
         contact = "na"
-        website = "na"
+        website = "https://github.com/omelas528/NekoPatches"
         license = "GPLv3"
     }
 }
