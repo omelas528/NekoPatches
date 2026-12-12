@@ -34,7 +34,7 @@ val tvLauncherPatch = patch(
             val touch = manifest.elements("uses-feature").filter {
                 it.attribute("android:name") == "android.hardware.touchscreen"
             }
-            if (touch.isEmpty()) {
+            if (touch.none()) {
                 manifest.root.appendChild("uses-feature") {
                     setAttribute("android:name", "android.hardware.touchscreen")
                     setAttribute("android:required", "false")
