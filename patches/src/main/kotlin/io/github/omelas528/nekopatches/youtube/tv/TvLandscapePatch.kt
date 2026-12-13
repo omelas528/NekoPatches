@@ -15,7 +15,10 @@ val tvLandscapePatch = patch(
     compatibleWith(Compatibility(
         name = "YouTube",
         packageName = "com.google.android.youtube",
-        targets = listOf(AppTarget(version = "21.49.127", minSdk = 29, isExperimental = true))
+        targets = listOf(
+            AppTarget(version = "21.35.448", minSdk = 29, isExperimental = true),
+            AppTarget(version = "21.49.127", minSdk = 29, isExperimental = true)
+        )
     ))
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->
