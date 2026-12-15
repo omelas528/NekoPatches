@@ -12,10 +12,21 @@ plugins {
 
 group = "io.github.omelas528.nekopatches"
 
+val nekoPlatform = providers.gradleProperty("nekoPlatform").orElse("all").get()
+require(nekoPlatform in listOf("all", "tv", "mobile"))
+kotlin.sourceSets.named("main") {
+    if (nekoPlatform == "tv") kotlin.exclude("**/youtube/mobile/**")
+    if (nekoPlatform == "mobile") kotlin.exclude("**/youtube/tv/**")
+}
+
 patches {
     about {
-        name = "NekoTube TV"
-        description = "Independent native Android TV patches for NekoTube"
+        name = when (nekoPlatform) {
+            "tv" -> "NekoTube TV"
+            "mobile" -> "NekoTube Mobile"
+            else -> "NekoTube"
+        }
+        description = "Native Android patches for NekoTube"
         source = "https://github.com/omelas528/NekoPatches"
         author = "NekoPatches contributors"
         contact = "na"
