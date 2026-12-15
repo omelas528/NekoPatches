@@ -15,7 +15,7 @@ group = "io.github.omelas528.nekopatches"
 patches {
     about {
         name = "NekoPatches"
-        description = "Catppuccin themes and experimental Android TV enhancements"
+        description = "Independent native Android TV patches for NekoTube"
         source = "https://github.com/omelas528/NekoPatches"
         author = "NekoPatches contributors"
         contact = "na"
