@@ -8,6 +8,10 @@ permissions:
   packages: read
 jobs:
   bundle:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [tv, mobile]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -18,18 +22,18 @@ jobs:
       - name: Build experimental bundle
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid --no-daemon
+        run: ./gradlew :patches:buildAndroid --no-daemon -PnekoPlatform=${{ matrix.platform }}
       - name: Stage named test bundle
         run: |
           mkdir -p dist
           for file in patches/build/libs/patches-*.mpp; do
             test -f "$file" || exit 1
-            cp "$file" "dist/nekotube-tv-${file##*/patches-}"
+            cp "$file" "dist/nekotube-${{ matrix.platform }}-${file##*/patches-}"
           done
       - name: Upload test bundle
         uses: actions/upload-artifact@v4
         with:
-          name: nekotube-tv-experimental
-          path: dist/nekotube-tv-*.mpp
+          name: nekotube-${{ matrix.platform }}-experimental
+          path: dist/nekotube-${{ matrix.platform }}-*.mpp
           if-no-files-found: error
           retention-days: 14
