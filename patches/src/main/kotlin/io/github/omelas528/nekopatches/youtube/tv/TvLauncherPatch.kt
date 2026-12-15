@@ -7,18 +7,15 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.AppTarget
 
 @Suppress("unused")
-val tvLauncherPatch = patch(
-    name = "Experimental TV launcher",
-    description = "Adds a Leanback launcher entry. Does not replace the mobile interface or guarantee remote navigation.",
+val nekoTubeBrandingPatch = patch(
+    name = "NekoTube branding",
+    description = "Changes the native Android TV application label to NekoTube while preserving its launcher and playback architecture.",
     default = false
 ) {
     compatibleWith(Compatibility(
-        name = "YouTube",
-        packageName = "com.google.android.youtube",
-        targets = listOf(
-            AppTarget(version = "21.35.448", minSdk = 29, isExperimental = true),
-            AppTarget(version = "21.49.127", minSdk = 29, isExperimental = true)
-        )
+        name = "YouTube for Android TV",
+        packageName = "com.google.android.youtube.tv",
+        targets = listOf(AppTarget(version = "8.08.300", minSdk = 32, isExperimental = true))
     ))
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->
@@ -27,22 +24,9 @@ val tvLauncherPatch = patch(
                 .flatMap { it.children("intent-filter") }
                 .firstOrNull { filter ->
                     filter.children("action").any { it.attribute("android:name") == "android.intent.action.MAIN" } &&
-                    filter.children("category").any { it.attribute("android:name") == "android.intent.category.LAUNCHER" }
-                } ?: throw PatchException("YouTube launcher intent filter not found")
-            if (launcher.children("category").none { it.attribute("android:name") == "android.intent.category.LEANBACK_LAUNCHER" }) {
-                launcher.appendChild("category") {
-                    setAttribute("android:name", "android.intent.category.LEANBACK_LAUNCHER")
-                }
-            }
-            val touch = manifest.elements("uses-feature").filter {
-                it.attribute("android:name") == "android.hardware.touchscreen"
-            }
-            if (touch.none()) {
-                manifest.root.appendChild("uses-feature") {
-                    setAttribute("android:name", "android.hardware.touchscreen")
-                    setAttribute("android:required", "false")
-                }
-            } else touch.forEach { it.setAttribute("android:required", "false") }
+                    filter.children("category").any { it.attribute("android:name") == "android.intent.category.LEANBACK_LAUNCHER" }
+                } ?: throw PatchException("Native Android TV launcher not found")
+            app.setAttribute("android:label", "NekoTube")
         }
     }
 }
