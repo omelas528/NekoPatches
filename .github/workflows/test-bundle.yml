@@ -19,10 +19,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid --no-daemon
+      - name: Stage named test bundle
+        run: |
+          mkdir -p dist
+          for file in patches/build/libs/patches-*.mpp; do
+            test -f "$file" || exit 1
+            cp "$file" "dist/nekotube-tv-${file##*/patches-}"
+          done
       - name: Upload test bundle
         uses: actions/upload-artifact@v4
         with:
-          name: NekoPatches-experimental
-          path: patches/build/libs/patches-*.mpp
+          name: nekotube-tv-experimental
+          path: dist/nekotube-tv-*.mpp
           if-no-files-found: error
           retention-days: 14
