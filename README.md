@@ -36,9 +36,12 @@ Follow [GitHub Actions](https://github.com/omelas528/NekoPatches/actions) for ex
 ## Patch inventory
 
 <!-- PATCHES_START -->
+> **[v1.0.0-dev.1](https://github.com/omelas528/NekoPatches/releases/tag/v1.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**3 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-No verified native TV patch inventory yet. Generated entries may include legacy experiments.
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**YouTube**](PATCHES.md#youtube-comgoogleandroidyoutube) | 2 | `experimental 21.49.127` | [`com.google.android.youtube`](https://play.google.com/store/apps/details?id=com.google.android.youtube) |
+| 2 | [**YouTube for Android TV**](PATCHES.md#youtube-for-android-tv-comgoogleandroidyoutubetv) | 1 | `experimental 8.08.300` | [`com.google.android.youtube.tv`](https://play.google.com/store/apps/details?id=com.google.android.youtube.tv) |
 <!-- PATCHES_END -->
 
 ## Development
