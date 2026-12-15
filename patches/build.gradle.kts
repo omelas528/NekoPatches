@@ -14,7 +14,7 @@ group = "io.github.omelas528.nekopatches"
 
 patches {
     about {
-        name = "NekoPatches"
+        name = "NekoTube TV"
         description = "Independent native Android TV patches for NekoTube"
         source = "https://github.com/omelas528/NekoPatches"
         author = "NekoPatches contributors"
