@@ -31,7 +31,7 @@ jobs:
             cp "$file" "dist/nekotube-${{ matrix.platform }}-${file##*/patches-}"
           done
       - name: Upload test bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nekotube-${{ matrix.platform }}-experimental
           path: dist/nekotube-${{ matrix.platform }}-*.mpp
